@@ -2,7 +2,6 @@ import { Link } from '@remix-run/react';
 import { useState } from 'react';
 import grabacionChef from '~/assets/grabacion-chef.jpg';
 import logoTimetable from '~/assets/logo-timetable.webp';
-import panoramica from '~/assets/panoramica-restaurante.jpg';
 import { AreaSwitch } from '~/components/area-switch';
 import { ButtonLink, ButtonLook } from '~/components/button-link';
 import { CastleMark } from '~/components/castle-mark';
@@ -210,30 +209,20 @@ function Timetable() {
   );
 }
 
-function Recorrido360() {
-  const [pan, setPan] = useState(35);
+const recorridoKuula =
+  'https://kuula.co/share/collection/7bYY8?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1';
 
+function Recorrido360() {
   return (
     <article className={styles.card}>
       <h3>Fotografía y recorridos 360°</h3>
       <div className={styles.pano}>
-        <img
-          src={panoramica}
-          alt="Vista panorámica de un restaurante durante una grabación"
+        <iframe
+          src={recorridoKuula}
+          title="Recorrido 360° de una casa, hecho por Visual Castle"
           loading="lazy"
-          style={{ transform: `translateX(-${(pan * 0.4118).toFixed(2)}%)` }}
-        />
-        <span className={styles.panoBadge}>Demostración 360°</span>
-      </div>
-      <div className={styles.panControl}>
-        <label htmlFor="vc-pan">Gira la vista</label>
-        <input
-          id="vc-pan"
-          type="range"
-          min="0"
-          max="100"
-          value={pan}
-          onChange={event => setPan(Number(event.target.value))}
+          allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
+          allowFullScreen
         />
       </div>
       <p>
