@@ -1,0 +1,226 @@
+.solid,
+.overlay {
+  position: relative;
+  z-index: 30;
+}
+
+.solid {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px var(--gutter);
+}
+
+/* Flota sobre el video de portada; el contenedor de la página debe ser `position: relative`. */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px clamp(12px, 3vw, 40px) 0;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.overlay .bar {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 12px 12px 12px 24px;
+  background: #0000008c;
+  border: 1px solid #ffffff1f;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.overlay .mark {
+  width: 36px;
+  height: 36px;
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.42em;
+  white-space: nowrap;
+}
+
+.overlay .wordmark {
+  font-size: 19px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.overlay .nav {
+  gap: 32px;
+}
+
+.navLink {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.overlay .navLink {
+  color: var(--text-soft);
+}
+
+.navLink:hover {
+  color: var(--white);
+}
+
+.navLink[aria-current='page'] {
+  color: var(--white);
+  border-bottom-color: var(--red);
+}
+
+/* Menú móvil */
+.menu {
+  display: none;
+}
+
+.menuButton {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #ffffff40;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuButton::-webkit-details-marker {
+  display: none;
+}
+
+.burger {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.burger span {
+  width: 16px;
+  height: 2px;
+  background: var(--white);
+  transition:
+    transform 0.25s var(--ease-out),
+    opacity 0.2s;
+}
+
+.menu[open] .burger span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu[open] .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu[open] .burger span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.menuPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 8px 20px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menuLink {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.menuCta {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    gap: 10px;
+  }
+
+  .overlay {
+    position: relative;
+    padding: 12px 12px 16px;
+    background: var(--black);
+  }
+
+  .overlay .bar {
+    padding: 10px 10px 10px 16px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .mark,
+  .overlay .mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .wordmark,
+  .overlay .wordmark {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+  }
+
+  .nav,
+  .cta {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .menuButton {
+    padding: 0 12px;
+  }
+}

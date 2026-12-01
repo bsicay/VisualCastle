@@ -1,111 +1,47 @@
 import {
+  Link,
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
-  useLoaderData,
-  useNavigation,
+  isRouteErrorResponse,
   useRouteError,
 } from '@remix-run/react';
-import { json } from '@remix-run/cloudflare';
-import { ThemeProvider, themeStyles } from '~/components/theme-provider';
-import { useEffect } from 'react';
-import { Error } from '~/layouts/error';
-import { VisuallyHidden } from '~/components/visually-hidden';
-import { Navbar } from '~/layouts/navbar';
-import { Progress } from '~/components/progress';
-import config from '~/config.json';
-import styles from './root.module.css';
-import './reset.module.css';
-import './global.module.css';
-
-const montserratInlineStyles = `
-  @font-face {
-    font-family: 'Montserrat';
-    src: url('/fonts/montserrat-latin-400-normal.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Montserrat';
-    src: url('/fonts/montserrat-latin-500-normal.woff2') format('woff2');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Montserrat';
-    src: url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-  html, body, h1, h2, h3, h4, h5, h6, p, a, span, li, button, input, textarea, select {
-    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
-  }
-`;
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import { SiteFooter } from '~/components/site-footer';
+import { SiteHeader } from '~/components/site-header';
+import { baseMeta } from '~/utils/meta';
+import './global.css';
 
 export const links = () => [
   { rel: 'manifest', href: '/manifest.json' },
-  { rel: 'icon', href: '/favicon.ico' },
+  { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
   { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-  { rel: 'shortcut_icon', href: '/shortcut.png', type: 'image/png', sizes: '64x64' },
   { rel: 'apple-touch-icon', href: '/icon-256.png', sizes: '256x256' },
-  { rel: 'author', href: '/humans.txt', type: 'text/plain' },
 ];
 
-export const loader = async ({ request }) => {
-  const { url } = request;
-  const { pathname } = new URL(url);
-  const pathnameSliced = pathname.endsWith('/') ? pathname.slice(0, -1) : url;
-  const canonicalUrl = `${config.url}${pathnameSliced}`;
-  return json({ canonicalUrl, theme: 'dark' });
-};
-
-export default function App() {
-  const { canonicalUrl, theme } = useLoaderData();
-  const { state } = useNavigation();
-
-  useEffect(() => {
-    console.info(`Visual Castle\n\n`);
-  }, []);
-
+function Document({ children }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#111" />
+        <meta name="theme-color" content="#000000" />
         <meta name="color-scheme" content="dark" />
-        <script
-          type="module"
-          src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
-        ></script>
-
-        <style dangerouslySetInnerHTML={{ __html: themeStyles }} />
-        <style dangerouslySetInnerHTML={{ __html: montserratInlineStyles }} />
         <Meta />
         <Links />
-        <link rel="canonical" href={canonicalUrl} />
       </head>
-      <body data-theme={theme}>
-        <ThemeProvider theme={theme}>
-          <Progress />
-          <VisuallyHidden showOnFocus as="a" className={styles.skip} href="#main-content">
-            Skip to main content
-          </VisuallyHidden>
-          <Navbar />
-          <main
-            id="main-content"
-            className={styles.container}
-            tabIndex={-1}
-            data-loading={state === 'loading'}
-          >
-            <Outlet />
-          </main>
-        </ThemeProvider>
+      <body>
+        <a className="skip-link" href="#contenido">
+          Saltar al contenido
+        </a>
+        {children}
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -113,31 +49,37 @@ export default function App() {
   );
 }
 
+export default function App() {
+  return (
+    <Document>
+      <Outlet />
+    </Document>
+  );
+}
+
+export const meta = ({ error }) =>
+  error ? baseMeta({ title: 'Página no encontrada', path: '/' }) : [];
+
 export function ErrorBoundary() {
   const error = useRouteError();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
 
   return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#111" />
-        <meta name="color-scheme" content="dark light" />
-        <script
-          type="module"
-          src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
-        ></script>
-
-        <style dangerouslySetInnerHTML={{ __html: themeStyles }} />
-        <style dangerouslySetInnerHTML={{ __html: montserratInlineStyles }} />
-        <Meta />
-        <Links />
-      </head>
-      <body data-theme="dark">
-        <Error error={error} />
-        <ScrollRestoration />
-        <Scripts />
-      </body>
-    </html>
+    <Document>
+      <SiteHeader />
+      <main id="contenido" className="error-page">
+        <p className="error-code">{notFound ? '404' : 'Error'}</p>
+        <h1>{notFound ? 'Esta página no existe.' : 'Algo salió mal.'}</h1>
+        <p>
+          {notFound
+            ? 'Puede que el enlace esté roto o que la página se haya movido.'
+            : 'Intenta de nuevo en unos minutos.'}
+        </p>
+        <Link className="error-link" to="/">
+          Volver al inicio
+        </Link>
+      </main>
+      <SiteFooter />
+    </Document>
   );
 }
